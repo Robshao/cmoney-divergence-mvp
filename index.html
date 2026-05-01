@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMoney Divergence Detector</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CMoney YCP Weekend MVP</p>
+        <h1>散戶情緒 vs 法人籌碼背離指標</h1>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span>
+        Demo data: 2026-04-30 post-market
+      </div>
+    </header>
+
+    <main>
+      <section class="disclaimer" aria-label="disclaimer">
+        <strong>非投資建議。</strong>
+        本工具僅供研究與產品概念驗證，不保證未來績效，不提供買賣建議或目標價。
+      </section>
+
+      <section class="summary-grid" aria-label="summary">
+        <div class="metric">
+          <span>警示股票</span>
+          <strong id="alertCount">0</strong>
+          <small>|score| > 1.5</small>
+        </div>
+        <div class="metric">
+          <span>30 日回測</span>
+          <strong id="backtestReturn">0%</strong>
+          <small>5D 相對大盤</small>
+        </div>
+        <div class="metric">
+          <span>資料延遲</span>
+          <strong>T+1</strong>
+          <small>TWSE 法人公開資料</small>
+        </div>
+        <div class="metric">
+          <span>RAGAS gate</span>
+          <strong>0.87</strong>
+          <small>Faithfulness mock audit</small>
+        </div>
+      </section>
+
+      <section class="control-strip" aria-label="controls">
+        <div class="segmented" role="tablist" aria-label="alert filter">
+          <button class="segment active" data-filter="all">全部</button>
+          <button class="segment" data-filter="retailBull">散戶看多 / 法人賣超</button>
+          <button class="segment" data-filter="retailBear">散戶看空 / 法人買超</button>
+        </div>
+        <label class="search-box">
+          <span>搜尋</span>
+          <input id="searchInput" type="search" placeholder="2330 or 台積電" />
+        </label>
+      </section>
+
+      <section class="workspace">
+        <div class="panel list-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Ranked Alerts</p>
+              <h2>今日背離清單</h2>
+            </div>
+            <button id="resetButton" class="icon-button" title="Reset filters" aria-label="Reset filters">↺</button>
+          </div>
+          <div id="stockList" class="stock-list" aria-live="polite"></div>
+        </div>
+
+        <article class="panel detail-panel" id="detailPanel">
+          <div class="empty-state">Select an alert to inspect the product story.</div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">30-Day Validation</p>
+              <h2>歷史警示回測</h2>
+            </div>
+          </div>
+          <div class="backtest-chart" id="backtestChart"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>組合</th>
+                <th>樣本數</th>
+                <th>5D 相對報酬</th>
+                <th>10D 相對報酬</th>
+              </tr>
+            </thead>
+            <tbody id="backtestTable"></tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Operator Notes</p>
+              <h2>PRD + Risk Register</h2>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="notes">
+            <button class="tab active" data-note="prd">Mini PRD</button>
+            <button class="tab" data-note="risk">Risks</button>
+            <button class="tab" data-note="scope">Scope Cuts</button>
+          </div>
+          <div id="noteContent" class="note-content"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

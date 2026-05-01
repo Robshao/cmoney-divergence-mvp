@@ -1,0 +1,11 @@
+{
+  "name": "cmoney-divergence-mvp",
+  "version": "1.0.0",
+  "description": "CMoney YCP weekend MVP: retail sentiment vs institutional flow divergence detector.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "test": "node tests/scoring.test.js"
+  }
+}
